@@ -63,7 +63,7 @@ public class LibraParts
             cost: 15,
             glow: B.GetTexture("textures/parts/Libraic/infliction/glow"),
             stroke: B.GetTexture("textures/parts/Libraic/infliction/stroke"),
-            icon: B.GetTexture(),
+            icon: B.GetTexture("textures/parts/Libraic/icons/infliction"),
             hoveredIcon: B.GetTexture(),
             usedHexes: new HexIndex[] { inflictAnim, inflictInput },
             customPermission: "Libraic:Infliction");
@@ -74,7 +74,7 @@ public class LibraParts
             cost: 15,
             glow: B.GetTexture("textures/parts/Libraic/divinity/glow"),
             stroke: B.GetTexture("textures/parts/Libraic/divinity/stroke"),
-            icon: B.GetTexture(),
+            icon: B.GetTexture("textures/parts/Libraic/icons/divinity"),
             hoveredIcon: B.GetTexture(),
             usedHexes: new HexIndex[] { divineInA, divineInB, divinityOutput },
             customPermission: "Libraic:Divinity");
@@ -85,7 +85,7 @@ public class LibraParts
             cost: 20,
             glow: B.GetTexture("textures/parts/Libraic/mimickery/glow"),
             stroke: B.GetTexture("textures/parts/Libraic/mimickery/stroke"),
-            icon: B.GetTexture(),
+            icon: B.GetTexture("textures/parts/Libraic/icons/mimickery"),
             hoveredIcon: B.GetTexture(),
             usedHexes: new HexIndex[] { mimicInput, mimicSource },
             customPermission: "Libraic:Mimickery");
@@ -96,7 +96,7 @@ public class LibraParts
             cost: 25,
             glow: B.GetTexture("textures/parts/Libraic/desolation/glow"),
             stroke: B.GetTexture("textures/parts/Libraic/desolation/stroke"),
-            icon: B.GetTexture(),
+            icon: B.GetTexture("textures/parts/Libraic/icons/desolation"),
             hoveredIcon: B.GetTexture(),
             usedHexes: new HexIndex[] { desolateA, desolateB, desolateOut },
             customPermission: "Libraic:Desolation");
@@ -153,7 +153,7 @@ public class LibraParts
         });
         QApi.AddPartType(Hubris, static (part, pos, editor, renderer) =>
         {
-            //renderer.method_523(Textures.hubris_base, Vector2.Zero, new Vector2(41f, 48f), 0);
+            renderer.method_523(Textures.hubris_base, Vector2.Zero, new Vector2(41f, 48f), 0);
             renderer.method_528(Textures.bond_bowl, new HexIndex(0,0), Vector2.Zero);
         });
 
@@ -376,7 +376,7 @@ public class LibraParts
                     else
                     {
                         return;
-                    }
+                    }   
                     if (LowSubject.field_2280 == Vanilla.salt)
                     {
                         LowType = InquisTypes.Salt;

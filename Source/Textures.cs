@@ -17,6 +17,7 @@ public class Textures
     public static Texture divine_base = B.GetTexture("textures/parts/Libraic/divinity/base");
     public static Texture mimic_base = B.GetTexture("textures/parts/Libraic/mimickery/base");
     public static Texture desolate_base = B.GetTexture("textures/parts/Libraic/desolation/base");
+    public static Texture hubris_base = B.GetTexture("textures/parts/Libraic/hubris/base");
 
     public static Texture divine_connectors = B.GetTexture("textures/parts/Libraic/divinity/connectors");
 
