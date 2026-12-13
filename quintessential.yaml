@@ -1,10 +1,10 @@
 Name: LibraicElements
-Version: 1.0.0
+Version: 1.1.0
 Title: LibraicElements
 Desc: 
 DLL: bin/LibraicElements.dll
 Dependencies:
-- Name: Quintessential
+- Name: Quintessentials
   Version: 0.2.0
 OptionalDependencies:
 - Name: FalseAether

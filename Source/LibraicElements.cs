@@ -81,6 +81,7 @@ public class LibraicElements : QuintessentialMod
         QApi.AddPuzzlePermission("Libraic:Mimickery", "Glyph of Mimickery", "Libraic Elements");
         QApi.AddPuzzlePermission("Libraic:Desolation", "Glyph of Desolation", "Libraic Elements");
         QApi.AddPuzzlePermission("Libraic:Hubris", "Glyph of Hubris", "Libraic Elements");
+        QApi.AddPuzzlePermission("Libraic:Blasting", "Glyph of Blasting", "Libraic Elements");
         if (B.IsModLoaded("FalseAether"))
         {
             InquisOriginalDesc = FalseAether.Glyphs.Inquisition.field_1530;

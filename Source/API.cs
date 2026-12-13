@@ -148,4 +148,9 @@ public class API
             FArentation.Add(FA.Capax, FA.Phasmus);
         }
     }
+
+    public static bool IsCardinal(AtomType atom)
+    {
+        return atom == Vanilla.salt || atom == Vanilla.fire || atom == Vanilla.water || atom == Vanilla.air || atom == Vanilla.earth;
+    }
 }

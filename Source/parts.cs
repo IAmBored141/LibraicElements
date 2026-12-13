@@ -20,7 +20,7 @@ namespace LibraicElements;
 
 public class LibraParts
 {
-    public static PartType Infliction, Divinity, Mimickery, Desolation, Hubris;
+    public static PartType Infliction, Divinity, Mimickery, Desolation, Hubris, Blasting, Temptation;
 
     public static readonly HexIndex inflictInput = new (0, 0);
     public static readonly HexIndex inflictAnim = new (1, 0);
@@ -36,6 +36,11 @@ public class LibraParts
     public static readonly HexIndex desolateB = new (0, 0);
     public static readonly HexIndex desolateOut = new (1, 0);
 
+
+    public static readonly HexIndex blastingChar = new(-1, 0);
+    public static readonly HexIndex blastingBlocker = new(0, 0);
+    public static readonly HexIndex blastingCoal = new(1, 0);
+
     internal static bool AffectFalseAether = false;
     internal enum InquisTypes
     {
@@ -48,13 +53,16 @@ public class LibraParts
     public static void AddGlyphs()
     {
         string InflictDescription;
+        string BlastingDescription;
         if (AffectFalseAether)
         {
             InflictDescription = "The Glyph of Infliction drains charge from an atom of Anymae, returning it to salt, to convert a Libraic atom to an adjacent form.";
+            BlastingDescription = "The Glyph of Infliction burns a cardinal or salt into carbon or charcoal, depending on the bowl used.";
         }
         else
         {
             InflictDescription = "The Glyph of Infliction drains charge from an Animismus atom, returning it to salt, to Vitalise or Mortify a Libraic atom.";
+            BlastingDescription = "The Glyph of Blasting burns a cardinal or salt into carbon or charcoal, depending on the bowl used. _Charcoal is immutable without the influence of False Aether._";
         }
         Infliction = B.CreateSimpleGlyph(
             ID: "libraic-elements-infliction",
@@ -107,16 +115,29 @@ public class LibraParts
             cost: 25,
             glow: B.GetTexture("textures/parts/Libraic/hubris/glow"),
             stroke: B.GetTexture("textures/parts/Libraic/hubris/stroke"),
-            icon: B.GetTexture(),
+            icon: B.GetTexture("textures/parts/Libraic/icons/hubris"),
             hoveredIcon: B.GetTexture(),
             usedHexes: new HexIndex[] { new (0,0)},
             customPermission: "Libraic:Hubris");
+        Blasting = B.CreateSimpleGlyph(
+            ID: "libraic-elements-blasting",
+            name: "Glyph of Blasting",
+            description: BlastingDescription,
+            cost: 25,
+            glow: B.GetTexture("textures/parts/Libraic/blasting/glow"),
+            stroke: B.GetTexture("textures/parts/Libraic/blasting/stroke"),
+            icon: B.GetTexture("textures/parts/Libraic/icons/blasting"),
+            hoveredIcon: B.GetTexture(),
+            usedHexes: new HexIndex[] { blastingChar, blastingCoal, blastingBlocker },
+            customPermission: "Libraic:Blasting");
+
 
         QApi.AddPartTypeToPanel(Infliction, false);
         QApi.AddPartTypeToPanel(Divinity, false);
         QApi.AddPartTypeToPanel(Mimickery, false);
         QApi.AddPartTypeToPanel(Desolation, false);
         QApi.AddPartTypeToPanel(Hubris, false);
+        QApi.AddPartTypeToPanel(Blasting, false);
 
         QApi.AddPartType(Infliction, static (part, pos, editor, renderer) =>
         {
@@ -156,7 +177,12 @@ public class LibraParts
             renderer.method_523(Textures.hubris_base, Vector2.Zero, new Vector2(41f, 48f), 0);
             renderer.method_528(Textures.bond_bowl, new HexIndex(0,0), Vector2.Zero);
         });
-
+        QApi.AddPartType(Blasting, static (part, pos, editor, renderer) =>
+        {
+            renderer.method_523(Textures.blasting_base, Vector2.Zero, new Vector2(125f, 48f), 0);
+            renderer.method_528(Textures.calc_bowl, blastingChar, Vector2.Zero);
+            renderer.method_528(Textures.bond_bowl, blastingCoal, Vector2.Zero);
+        });
         QApi.RunDuringCycle(static (sim, part, pss, first) =>
         {
             SolutionEditorBase SEB = sim.field_3818;
@@ -344,6 +370,28 @@ public class LibraParts
                     return;
                 }
                 bowl.field_2279.field_2276 = new class_168(SEB, 0, (enum_132)1, bowl.field_2280, class_238.field_1989.field_81.field_614, 30f);
+            }
+            else if (type == Blasting)
+            {
+                if (sim.FindAtomRelative(part, blastingCoal).method_99(out AtomReference toCoal))
+                {
+                    if (API.IsCardinal(toCoal.field_2280))
+                    {
+                        B.ChangeAtom(toCoal, LibraAtoms.Carbon);
+                        toCoal.field_2279.field_2276 = new class_168(SEB, 0, (enum_132)1, toCoal.field_2280, class_238.field_1989.field_81.field_614, 30f);
+                    }
+                } else if (sim.FindAtomRelative(part, blastingChar).method_99(out AtomReference toChar))
+                {
+                    if (API.IsCardinal(toChar.field_2280))
+                    {
+                        B.ChangeAtom(toChar, LibraAtoms.Charcoal);
+                        toChar.field_2279.field_2276 = new class_168(SEB, 0, (enum_132)1, toChar.field_2280, class_238.field_1989.field_81.field_614, 30f);
+                    }
+                }
+                else
+                {
+                    return;
+                }
             }
             else if (AffectFalseAether)
             {
